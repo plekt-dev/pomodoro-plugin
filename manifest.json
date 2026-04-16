@@ -1,0 +1,115 @@
+{
+  "name": "pomodoro-plugin",
+  "version": "1.0.0",
+  "description": "Timers for humans, MCP for agents. Work, task, and pause sessions with pause-resume, per-task stats, and live badges on kanban cards. Seven MCP tools.",
+  "author": "Plekt",
+  "license": "MIT",
+  "min_core_version": "1.0.0",
+  "dependencies": {"projects-plugin": ">=1.0.0", "tasks-plugin": ">=1.0.0"},
+  "events": {
+    "emits": ["pomodoro.started", "pomodoro.completed", "pomodoro.interrupted"],
+    "subscribes": ["task.completed", "project.deleted"]
+  },
+  "mcp": {
+    "tools": [
+      {
+        "name": "start_session",
+        "description": "Start a time tracking session. ALWAYS call this with session_type='task' and task_id before beginning any work on a task. Call stop_session with task_id when finished. Fails if another session is already active.",
+        "input_schema": {
+          "type": "object",
+          "required": ["session_type"],
+          "properties": {
+            "session_type": { "type": "string", "enum": ["work", "task", "pause"] },
+            "task_id": { "type": "integer", "description": "Optional task ID to link this session to." },
+            "project_id": { "type": "integer", "description": "Optional project ID to link this session to." }
+          }
+        }
+      },
+      {
+        "name": "stop_session",
+        "description": "Stop an active time tracking session. ALWAYS call this with task_id when you finish working on a task.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "task_id": { "type": "integer", "description": "Stop the timer for this specific task." },
+            "interrupted": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "name": "pause_session",
+        "description": "Pause an active session. If task_id is provided, pauses that task's timer.",
+        "input_schema": { "type": "object", "properties": { "task_id": { "type": "integer" } } }
+      },
+      {
+        "name": "resume_session",
+        "description": "Resume a paused session. If task_id is provided, resumes that task's timer.",
+        "input_schema": { "type": "object", "properties": { "task_id": { "type": "integer" } } }
+      },
+      {
+        "name": "get_current",
+        "description": "Get the currently active session, if any.",
+        "input_schema": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "list_sessions",
+        "description": "List sessions with optional date (YYYY-MM-DD), session_type, project_id, and limit filters.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "date":         { "type": "string" },
+            "session_type": { "type": "string", "enum": ["work", "task", "pause"] },
+            "project_id":   { "type": "integer", "description": "Filter sessions by project ID." },
+            "task_id":      { "type": "integer", "description": "Filter sessions by task ID." },
+            "limit":        { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      {
+        "name": "get_stats",
+        "description": "Get aggregated statistics for a date (YYYY-MM-DD). Defaults to today.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "date": { "type": "string" }
+          }
+        }
+      }
+    ],
+    "resources": []
+  },
+  "dashboard": {
+    "widgets": []
+  },
+  "ui": {
+    "pages": [
+      {
+        "id": "project-sessions",
+        "title": "Tracked Time",
+        "icon": "timer",
+        "data_function": "get_sessions_page",
+        "page_type": "timer",
+        "nav_parent": "projects-plugin:projects",
+        "nav_order": 4,
+        "frontend": {
+          "js_file": "plugin.js",
+          "css_file": "plugin.css"
+        }
+      }
+    ],
+    "extensions": [
+      {
+        "point": "task-card-badge",
+        "target_plugin": "tasks-plugin",
+        "data_function": "get_task_pomodoro_badges",
+        "type": "badge"
+      },
+      {
+        "point": "task-card-actions",
+        "target_plugin": "tasks-plugin",
+        "data_function": "get_task_pomodoro_actions",
+        "type": "action"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+/* pomodoro-plugin/frontend/plugin.css */
+/* Plugin-specific styles for the pomodoro timer page. */
+
+/* Timer page */
+.timer-section { margin-bottom: 1.5rem; }
+.timer-active, .timer-idle, .timer-paused { padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.timer-display { display: flex; align-items: center; gap: 1rem; }
+.timer-elapsed { font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; font-family: var(--font-mono, monospace); color: hsl(var(--foreground)); }
+.timer-active .timer-elapsed { color: hsl(var(--primary)); }
+.timer-paused .timer-elapsed { color: hsl(40 90% 60%); }
+.timer-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.timer-totals { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.badge-work { background: hsl(var(--primary) / 0.15); color: hsl(var(--primary)); }
+.badge-task { background: hsl(200 90% 50% / 0.15); color: hsl(200 90% 60%); }
+.badge-pause { background: hsl(40 90% 50% / 0.15); color: hsl(40 90% 60%); }
+tr[data-task-id]:hover { background: hsl(var(--accent)); }

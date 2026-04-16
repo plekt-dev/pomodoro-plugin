@@ -1,0 +1,28 @@
+tools:
+  - name: start_session
+    description: Start a new pomodoro session. Fails if another session is already active.
+  - name: stop_session
+    description: Stop the current active session. interrupted=false (default) emits pomodoro.completed; interrupted=true emits pomodoro.interrupted.
+  - name: pause_session
+    description: Pause an active session. If task_id is provided, pauses that task's timer.
+    input_schema:
+      type: object
+      properties:
+        task_id:
+          type: integer
+  - name: resume_session
+    description: Resume a paused session. If task_id is provided, resumes that task's timer.
+    input_schema:
+      type: object
+      properties:
+        task_id:
+          type: integer
+  - name: get_current
+    description: Get the currently active session, if any. Returns active=false when idle.
+  - name: list_sessions
+    description: List sessions with optional date (YYYY-MM-DD), session_type, and limit filters. Ordered by started_at DESC.
+  - name: get_stats
+    description: Get aggregated pomodoro statistics for a date (YYYY-MM-DD). Defaults to today (UTC).
+signature:
+  public_key: b74422ca2a3fdde30fd0f56ac9945007b4ea9d22d6d204a0d6cdc02eae53ecc2
+  signature: f4c5c52ecdf9595aab90a34e66d3fd2af6913890dafb0237a49302a295579399aaa8b1537df0bb8aa4484ff8406a0fca3fc20776cb2a7e5229e76eab418adf04
